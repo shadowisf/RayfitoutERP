@@ -2,6 +2,11 @@
 
 import { createContext, useContext, useState, useEffect } from "react";
 import { getSession, logout as authLogout } from "@/lib/auth";
+import { clearIdToken, installApiAuth } from "@/lib/apiAuth";
+
+// Sign every API call in (the API checks the Cognito token). Runs when this module loads in the
+// browser, before any component fetches anything.
+installApiAuth();
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -121,6 +126,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   function logout() {
     authLogout();
+    clearIdToken();
     setIsAuthenticated(false);
     setUser(null);
     setUserInfo(null);

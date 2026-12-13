@@ -1,4 +1,5 @@
 import FinanceView from "./components/FinanceView";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function FinancePage({
   params,
@@ -11,7 +12,7 @@ export default async function FinancePage({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/projects/getProjectByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id }),
       cache: "no-store",
     },

@@ -1,6 +1,7 @@
 import Button from "@/app/components/Button";
 import { MrHeader } from "../../../../mr/[id]/types/mrHeader";
 import FinanceDetailClient from "./components/MrPaymentDetailClient";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function PaymentWithID({
   params,
@@ -16,7 +17,7 @@ export default async function PaymentWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getMrHeaderByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id }),
     },
   )

@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { NextResponse } from "next/server";
 import { ResultSetHeader, RowDataPacket } from "mysql2";
+import { forwardAuth } from "@/lib/serverAuth";
 
 export async function GET() {
   try {
@@ -493,7 +494,7 @@ export async function DELETE(req: Request) {
                 `${process.env.NEXT_PUBLIC_BASE_URL}/api/s3`,
                 {
                   method: "POST",
-                  headers: { "Content-Type": "application/json" },
+                  headers: { "Content-Type": "application/json", ...forwardAuth(req) },
                   body: JSON.stringify({
                     action: "delete",
                     url: fileUrl,

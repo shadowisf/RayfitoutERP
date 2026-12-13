@@ -14,6 +14,7 @@ import DownloadMrPDFButton from "./components/_DownloadMrPDFButton";
 import DownloadJoPDFButton from "./components/_DownloadJoPDFButton";
 import DownloadPrPDFButton from "./components/_DownloadPrPDFButton";
 import JoContractWidget from "./components/_JoContractWidget";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function MrWithID({
   params,
@@ -29,7 +30,7 @@ export default async function MrWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getMrHeaderByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id }),
     },
   )
@@ -51,7 +52,7 @@ export default async function MrWithID({
           `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getMrLinesByMrHeaderID`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
             body: JSON.stringify({ id }),
           },
         )
@@ -64,7 +65,7 @@ export default async function MrWithID({
   // Always try to fetch JO lines (handles case where type column isn't set yet)
   const joLines = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/jo`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
     body: JSON.stringify({
       action: "getJoLinesByMrHeaderID",
       mr_header_id: id,
@@ -84,7 +85,7 @@ export default async function MrWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getDeliveryDatesByMrHeaderID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ mr_header_id: id }),
     },
   )
@@ -100,7 +101,7 @@ export default async function MrWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getProgressDuration`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({
         mr_header_id: id,
         progress_id: mrHeader.progress_id,
@@ -171,14 +172,14 @@ export default async function MrWithID({
   const [progressLog, boqCheckData] = await Promise.all([
     fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getProgressLog`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ mr_header_id: id, lpo_id: null }),
     })
       .then((r) => r.json())
       .catch(() => []),
     fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/checkBoqReference`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ mr_header_id: id }),
     })
       .then((r) => r.json())

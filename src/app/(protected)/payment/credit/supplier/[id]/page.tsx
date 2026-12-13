@@ -1,4 +1,5 @@
 import CreditSupplierPaymentClient from "./components/CreditSupplierPaymentClient";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function CreditSupplierPaymentPage({
   params,
@@ -15,7 +16,7 @@ export default async function CreditSupplierPaymentPage({
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/supplier/getSupplierByID`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
         body: JSON.stringify({ id: supplierId }),
         cache: "no-store",
       },

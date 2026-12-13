@@ -1,4 +1,5 @@
 import CreditSubcontractorPaymentClient from "./components/CreditSubcontractorPaymentClient";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function CreditSubcontractorPaymentPage({
   params,
@@ -15,7 +16,7 @@ export default async function CreditSubcontractorPaymentPage({
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/subcontractor/getSubcontractorByID`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
         body: JSON.stringify({ id: subcontractorId }),
         cache: "no-store",
       },

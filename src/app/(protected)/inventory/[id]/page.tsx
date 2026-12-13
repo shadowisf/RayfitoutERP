@@ -14,6 +14,7 @@ import InfoPopUpButton from "@/app/components/_InfoPopUpButton";
 import AverageLeadTimeWidget from "./components/AvgLeadTimeWidget";
 import TotalQuantityWidget from "./components/TotalQuantityWidget";
 import ArchiveInventoryItemButton from "./components/_ArchiveInventoryItemButton";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function InventoryItemWithID({
   params,
@@ -28,7 +29,7 @@ export default async function InventoryItemWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/inventory/getInventoryItemByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id: id }),
     },
   )
@@ -49,7 +50,7 @@ export default async function InventoryItemWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/stock/getStocksByInventoryItemID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ inventoryItemId: id }),
     },
   )
@@ -79,7 +80,7 @@ export default async function InventoryItemWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/stock/getTotalQuantityByInventoryItemID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ inventory_item_id: id }),
     },
   )

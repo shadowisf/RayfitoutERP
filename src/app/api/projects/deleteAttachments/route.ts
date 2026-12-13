@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { forwardAuth } from "@/lib/serverAuth";
 
 export async function POST(request: NextRequest) {
   try {
@@ -52,7 +53,7 @@ export async function POST(request: NextRequest) {
         `${process.env.NEXT_PUBLIC_BASE_URL}/api/s3`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...forwardAuth(request) },
           body: JSON.stringify({
             action: "delete",
             url: attachment_url,

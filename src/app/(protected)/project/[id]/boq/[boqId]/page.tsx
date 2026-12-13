@@ -1,6 +1,7 @@
 import BoqLinesView from "./components/BoqLinesView";
 import CreateBoqLineClient from "./components/CreateBoqLine";
 import { BoqHeader } from "./types/boqHeader";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function BOQ({
   params,
@@ -13,7 +14,7 @@ export default async function BOQ({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/boq/getBoqHeaderByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id: boqId }),
       cache: "no-store",
     },
@@ -30,7 +31,7 @@ export default async function BOQ({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/boq/getBoqLineByBoqID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ boq_id: boqId }),
       cache: "no-store",
     },

@@ -7,6 +7,7 @@ import CancelMaterialRequestButton from "../../components/_CancelMaterialRequest
 import RequisitionTimeline from "../../components/RequisitionTimeline";
 import DownloadCompletedMrLpoPDFButton from "./components/_DownloadCompletedMrLpoPDFButton";
 import DownloadLPOButton from "./components/_DownloadLPOButton";
+import { apiAuthHeaders } from "@/lib/serverAuth";
 
 export default async function LpoWithID({
   params,
@@ -23,7 +24,7 @@ export default async function LpoWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/mr/getMrHeaderByID`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ id }),
     },
   )
@@ -39,7 +40,7 @@ export default async function LpoWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/lpo/getLPOWithLines`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({ lpo_id: lpoId }),
     },
   )
@@ -71,7 +72,7 @@ export default async function LpoWithID({
     `${process.env.NEXT_PUBLIC_BASE_URL}/api/lpo/getProgressDuration`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) },
       body: JSON.stringify({
         lpo_id: lpoId,
         progress_id: lpo.progress_id,
