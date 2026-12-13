@@ -4,8 +4,6 @@ Ray Maestro is the in-house ERP built for Rayfitout, a fit-out contractor. It ru
 
 Staff sign in with their company account. Their role decides which dashboard they see, which menu items they get, and which actions they can take on a request.
 
----
-
 ## How it works
 
 ### Requests
@@ -82,8 +80,6 @@ On a phone, the sidebar shows only the Dashboard and the Procurement Tracker.
 Most documents can be downloaded as PDFs: MRs, JOs, LPOs, GRNs, delivery notes, BOQs and inventory lists.
 
 > The **Resolution Center** (`/resolution`) for items that fail QC (return and refund, replace, accept conditionally, scrap) is built but its sidebar link and badge are switched off for now.
-
----
 
 ## Tech stack
 
@@ -188,8 +184,6 @@ There are about 170 route handlers under `src/app/api`. Most areas have one main
 - **Comments:** mention highlighting escapes the text before showing it as HTML.
 - **Uploads:** each file is saved under a random 128-bit name, so file links can't be guessed.
 
----
-
 ## Running it locally
 
 Requires **Node 20.9+**, plus access to:
@@ -235,8 +229,6 @@ npm run build
 ```
 
 `npm run lint` currently reports many existing warnings and errors (mostly `no-explicit-any`); type checking and the build pass. There are no automated tests. `scripts/testFuzzy.ts` is a quick manual check of the fuzzy material matching (`npx ts-node scripts/testFuzzy.ts`).
-
----
 
 ## Deploying
 
