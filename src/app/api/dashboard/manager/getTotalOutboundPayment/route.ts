@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextResponse } from "next/server";
 
 // ── Two-case amount: old LPOs (approved status) → use lpo.total,
@@ -41,8 +42,8 @@ export async function POST(request: Request) {
       typeof itemLimit === "number" && itemLimit > 0 ? itemLimit : 20;
 
     const dateClauseParts: string[] = [];
-    if (date_from) dateClauseParts.push(`h.date_requested >= '${date_from}'`);
-    if (date_to) dateClauseParts.push(`h.date_requested <= '${date_to}'`);
+    if (date_from) dateClauseParts.push(`h.date_requested >= ${sqlDate(date_from)}`);
+    if (date_to) dateClauseParts.push(`h.date_requested <= ${sqlDate(date_to)}`);
     const dateFilterClause = dateClauseParts.length > 0
       ? `AND ${dateClauseParts.join(" AND ")}`
       : "";

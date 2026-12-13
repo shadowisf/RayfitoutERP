@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { RowDataPacket } from "mysql2";
 
 // Returns daily time-series for a single material description
@@ -15,11 +16,11 @@ export async function GET(req: NextRequest) {
   }
 
   const dateClause = startDate && endDate
-    ? `AND l.paid_at BETWEEN '${startDate}' AND '${endDate} 23:59:59'`
+    ? `AND l.paid_at BETWEEN ${sqlDate(startDate)} AND ${sqlDate(`${endDate} 23:59:59`)}`
     : startDate
-      ? `AND l.paid_at >= '${startDate}'`
+      ? `AND l.paid_at >= ${sqlDate(startDate)}`
       : endDate
-        ? `AND l.paid_at <= '${endDate} 23:59:59'`
+        ? `AND l.paid_at <= ${sqlDate(`${endDate} 23:59:59`)}`
         : "";
 
   try {

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { escape as sqlEscape } from "mysql2";
+import { sqlDate } from "@/lib/sqlDate";
 import { RowDataPacket } from "mysql2";
 
 export async function GET(req: NextRequest) {
@@ -10,34 +12,34 @@ export async function GET(req: NextRequest) {
   const category   = searchParams.get("category");   // comma-separated category values
 
   const dateClause = startDate && endDate
-    ? `AND l.paid_at BETWEEN '${startDate}' AND '${endDate} 23:59:59'`
+    ? `AND l.paid_at BETWEEN ${sqlDate(startDate)} AND ${sqlDate(`${endDate} 23:59:59`)}`
     : startDate
-      ? `AND l.paid_at >= '${startDate}'`
+      ? `AND l.paid_at >= ${sqlDate(startDate)}`
       : endDate
-        ? `AND l.paid_at <= '${endDate} 23:59:59'`
+        ? `AND l.paid_at <= ${sqlDate(`${endDate} 23:59:59`)}`
         : "";
 
   // Same clause for the top_supplier correlated subquery (alias l2)
   const dateClauseSub = startDate && endDate
-    ? `AND l2.paid_at BETWEEN '${startDate}' AND '${endDate} 23:59:59'`
+    ? `AND l2.paid_at BETWEEN ${sqlDate(startDate)} AND ${sqlDate(`${endDate} 23:59:59`)}`
     : startDate
-      ? `AND l2.paid_at >= '${startDate}'`
+      ? `AND l2.paid_at >= ${sqlDate(startDate)}`
       : endDate
-        ? `AND l2.paid_at <= '${endDate} 23:59:59'`
+        ? `AND l2.paid_at <= ${sqlDate(`${endDate} 23:59:59`)}`
         : "";
 
   const vendorTypes = vendorType
     ? vendorType.split(",").map((v) => v.trim().toUpperCase()).filter(Boolean)
     : [];
   const vendorClause = vendorTypes.length > 0
-    ? `AND UPPER(COALESCE(s.type,'')) IN (${vendorTypes.map((v) => `'${v}'`).join(",")})`
+    ? `AND UPPER(COALESCE(s.type,'')) IN (${vendorTypes.map((v) => sqlEscape(v)).join(",")})`
     : "";
 
   const categories = category
-    ? category.split(",").map((v) => v.trim().replace(/'/g, "''")).filter(Boolean)
+    ? category.split(",").map((v) => v.trim()).filter(Boolean)
     : [];
   const categoryClause = categories.length > 0
-    ? `AND lmc.value IN (${categories.map((v) => `'${v}'`).join(",")})`
+    ? `AND lmc.value IN (${categories.map((v) => sqlEscape(v)).join(",")})`
     : "";
 
   try {

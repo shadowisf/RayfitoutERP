@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -9,8 +10,8 @@ export async function POST(request: Request) {
       typeof itemLimit === "number" && itemLimit > 0 ? itemLimit : 20;
 
     const dateClauseParts: string[] = [];
-    if (date_from) dateClauseParts.push(`l.created_at >= '${date_from}'`);
-    if (date_to) dateClauseParts.push(`l.created_at <= '${date_to}'`);
+    if (date_from) dateClauseParts.push(`l.created_at >= ${sqlDate(date_from)}`);
+    if (date_to) dateClauseParts.push(`l.created_at <= ${sqlDate(date_to)}`);
     const dateClause = dateClauseParts.length > 0
       ? `AND ${dateClauseParts.join(" AND ")}`
       : "";

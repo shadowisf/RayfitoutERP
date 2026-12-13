@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -8,8 +9,8 @@ export async function POST(request: NextRequest) {
     const maxItems = typeof itemLimit === "number" && itemLimit > 0 ? itemLimit : 20;
 
     const dateClauseParts: string[] = [];
-    if (date_from) dateClauseParts.push(`date_requested >= '${date_from}'`);
-    if (date_to) dateClauseParts.push(`date_requested <= '${date_to}'`);
+    if (date_from) dateClauseParts.push(`date_requested >= ${sqlDate(date_from)}`);
+    if (date_to) dateClauseParts.push(`date_requested <= ${sqlDate(date_to)}`);
     const dateClause = dateClauseParts.length > 0
       ? `AND ${dateClauseParts.join(" AND ")}`
       : "";

@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -7,8 +8,8 @@ export async function POST(request: NextRequest) {
     const { date_from, date_to } = body;
 
     const dateClauseParts: string[] = [];
-    if (date_from) dateClauseParts.push(`lpo.created_at >= '${date_from}'`);
-    if (date_to) dateClauseParts.push(`lpo.created_at <= '${date_to}'`);
+    if (date_from) dateClauseParts.push(`lpo.created_at >= ${sqlDate(date_from)}`);
+    if (date_to) dateClauseParts.push(`lpo.created_at <= ${sqlDate(date_to)}`);
     const dateFilter = dateClauseParts.length > 0
       ? `AND ${dateClauseParts.join(" AND ")}`
       : "";

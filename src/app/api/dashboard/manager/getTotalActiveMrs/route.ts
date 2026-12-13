@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextResponse } from "next/server";
 
 // Median of a numeric array (matches getAvgTimeSpentPerStage's algorithm)
@@ -22,8 +23,8 @@ async function buildStageMediansMap(
   date_to: string | undefined,
 ): Promise<Record<number, number>> {
   const parts: string[] = [];
-  if (date_from) parts.push(`pl1.changed_at >= '${date_from}'`);
-  if (date_to) parts.push(`pl1.changed_at <= '${date_to}'`);
+  if (date_from) parts.push(`pl1.changed_at >= ${sqlDate(date_from)}`);
+  if (date_to) parts.push(`pl1.changed_at <= ${sqlDate(date_to)}`);
   const whereClause = parts.length > 0 ? `WHERE ${parts.join(" AND ")}` : "";
   const query = `
     SELECT
@@ -83,8 +84,8 @@ export async function POST(request: Request) {
     // so all hover sections sum to the same total.
     const buildDateFilterClause = (alias: string) => {
       const parts: string[] = [];
-      if (date_from) parts.push(`AND ${alias}.date_requested >= '${date_from}'`);
-      if (date_to) parts.push(`AND ${alias}.date_requested <= '${date_to}'`);
+      if (date_from) parts.push(`AND ${alias}.date_requested >= ${sqlDate(date_from)}`);
+      if (date_to) parts.push(`AND ${alias}.date_requested <= ${sqlDate(date_to)}`);
       return parts.join(" ");
     };
 

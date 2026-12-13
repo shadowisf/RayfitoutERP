@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -11,8 +12,8 @@ export async function POST(request: NextRequest) {
       "delivery_date < CURDATE()",
       "progress_id != 25",
     ];
-    if (date_from) dateWhereParts.push(`delivery_date >= '${date_from}'`);
-    if (date_to) dateWhereParts.push(`delivery_date <= '${date_to}'`);
+    if (date_from) dateWhereParts.push(`delivery_date >= ${sqlDate(date_from)}`);
+    if (date_to) dateWhereParts.push(`delivery_date <= ${sqlDate(date_to)}`);
     const dateWhere = dateWhereParts.join(" AND ");
 
     const [rows]: any = await db.query(

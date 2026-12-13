@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { sqlDate } from "@/lib/sqlDate";
 import { RowDataPacket } from "mysql2";
 
 export async function GET(req: NextRequest) {
@@ -10,21 +11,21 @@ export async function GET(req: NextRequest) {
   // Date filter is on LPO creation date
   const dateClause =
     startDate && endDate
-      ? `AND l.created_at BETWEEN '${startDate}' AND '${endDate} 23:59:59'`
+      ? `AND l.created_at BETWEEN ${sqlDate(startDate)} AND ${sqlDate(`${endDate} 23:59:59`)}`
       : startDate
-        ? `AND l.created_at >= '${startDate}'`
+        ? `AND l.created_at >= ${sqlDate(startDate)}`
         : endDate
-          ? `AND l.created_at <= '${endDate} 23:59:59'`
+          ? `AND l.created_at <= ${sqlDate(`${endDate} 23:59:59`)}`
           : "";
 
   // Same filter but aliased for the inner amount subquery (l2)
   const dateClauseInner =
     startDate && endDate
-      ? `AND l2.created_at BETWEEN '${startDate}' AND '${endDate} 23:59:59'`
+      ? `AND l2.created_at BETWEEN ${sqlDate(startDate)} AND ${sqlDate(`${endDate} 23:59:59`)}`
       : startDate
-        ? `AND l2.created_at >= '${startDate}'`
+        ? `AND l2.created_at >= ${sqlDate(startDate)}`
         : endDate
-          ? `AND l2.created_at <= '${endDate} 23:59:59'`
+          ? `AND l2.created_at <= ${sqlDate(`${endDate} 23:59:59`)}`
           : "";
 
   try {
