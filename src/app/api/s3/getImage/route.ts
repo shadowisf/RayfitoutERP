@@ -13,9 +13,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Only fetch files from S3 over HTTPS, and don't follow redirects: otherwise the server could
+    // be made to fetch anything, including internal addresses.
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return NextResponse.json({ error: "Invalid URL" }, { status: 400 });
+    }
+    if (parsed.protocol !== "https:" || !parsed.hostname.endsWith(".amazonaws.com")) {
+      return NextResponse.json({ error: "Only S3 files can be fetched" }, { status: 400 });
+    }
+
     console.log("Proxying image:", url);
 
-    const response = await fetch(url);
+    const response = await fetch(parsed, { redirect: "error" });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
